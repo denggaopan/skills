@@ -10,6 +10,7 @@ A collection of reusable skills for Claude Code and Codex. Each skill lives in i
 | --- | --- | --- |
 | `fast-do` | Complete clearly scoped development tasks, verify results, and finish agreed delivery steps with fewer interruptions | [Skill instructions](skills/fast-do/SKILL.md) |
 | `short-drama` family (12 skills) | End-to-end local workflow for short dramas and motion comics: development, source and benchmark analysis, scripts, visual design, storyboards, prompts, media generation, editing, and review | [Skill instructions](skills/short-drama/SKILL.md) |
+| `fast-gen` | Turn one idea into a finished vertical short video of about 10 seconds with music, using the short-drama skills and a running Drama Studio app | [Skill instructions](skills/fast-gen/SKILL.md) |
 
 ### fast-do
 
@@ -44,6 +45,19 @@ A set of cooperating skills for creating short dramas and motion comics. `short-
 | [`short-drama-review`](skills/short-drama-review/SKILL.md) | Review documents and finished cuts at any stage; reports issues and required changes without editing the originals |
 
 The skills reference each other, so install all 12 directories together. Some include Python scripts and need Python 3 on the machine. `short-drama-produce` calls paid generation APIs and requires explicit confirmation from the creator for every run.
+
+### fast-gen
+
+Use this skill to take a single idea to `final.mp4` in one pass: documents, character sheet, location image, first frame, video, music, and final edit. It targets vertical videos of about 10 seconds, usually a single shot. For scripts only, prompts only, editing only, or longer multi-shot episodes, use the matching `short-drama` sub-skill. The skill instructions are written in Chinese.
+
+**It spends paid credits without asking for each generation.** Invoking the skill counts as consent to spend Kling credits within a limit: your stated budget, or by default 100 credits in total for a 10-second video. To limit spending, state a budget or a stopping point in your request, such as "storyboard only".
+
+Requirements:
+
+- Claude Code on Windows. The scripts locate the app through PowerShell, and the instructions use `~/.claude/skills/` paths and `py -3.14`; adjust the Python command to your installed version (3.9 or later).
+- The Drama Studio desktop app, running and signed in. It is not included in this repository.
+- All 12 `short-drama` skills, installed in the same skills directory.
+- Node.js 22 or later, Python with NumPy, and `ffmpeg`/`ffprobe` on `PATH`.
 
 ## Installation
 
@@ -119,6 +133,11 @@ skills/
             openai.yaml         # Codex UI metadata
         references/
             platforms.md        # Platform, installation, and worktree reference
+    fast-gen/                   # One idea to a finished short video
+        SKILL.md
+        assets/example/         # Sample documents for a single-shot episode
+        evals/
+        scripts/                # App control, frame review, and music synthesis
     short-drama/                # Short-drama entry point: projects, routing, dashboard
         SKILL.md
         agents/

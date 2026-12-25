@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | `fast-do` | 连续完成范围明确的开发任务，验证结果并完成已约定的交付步骤，减少确认往返 | [技能说明](skills/fast-do/SKILL.md) |
 | `short-drama` 系列（12 个） | 本地短剧、漫剧创作全流程：立项、原著与对标拆解、剧本、视觉设定、分镜、提示词、媒体生成、剪辑与审查 | [技能说明](skills/short-drama/SKILL.md) |
+| `fast-gen` | 借助短剧系列技能和运行中的短剧创作台，把一个点子做成 10 秒左右、带配乐的竖屏成片 | [技能说明](skills/fast-gen/SKILL.md) |
 
 ### fast-do
 
@@ -44,6 +45,19 @@
 | [`short-drama-review`](skills/short-drama-review/SKILL.md) | 审查各环节文档与成片，只出问题单和修改要求，不直接改稿 |
 
 各技能之间会相互引用，建议 12 个目录一起安装。部分技能自带 Python 脚本，需要本机有 Python 3；`short-drama-produce` 调用的是付费生成接口，每次执行都需要创作者明确确认。
+
+### fast-gen
+
+适合把一个点子一口气做到 `final.mp4`：写文档、出角色卡、场景图、首帧和视频，再配乐剪辑。面向 10 秒左右、以单镜头为主的竖屏短视频；只写剧本、只写提示词、只剪辑或多镜头长集，请用对应的 `short-drama` 子技能。
+
+**生成时会直接扣费，不逐次询问。** 调用本技能即视为同意在额度内消耗可灵灵感值：给了预算就按预算，没给时一条 10 秒片子合计不超过 100。想控制花费，可以在请求里写明预算或做到哪一步，例如“只生成分镜”。
+
+使用条件：
+
+- Windows 上的 Claude Code。脚本通过 PowerShell 查找创作台进程，说明里使用 `~/.claude/skills/` 路径和 `py -3.14`；Python 命令请按本机版本调整（3.9 以上）。
+- 短剧创作台桌面应用已打开并登录，本仓库不包含该应用。
+- 12 个 `short-drama` 系列技能已安装在同一技能目录。
+- Node.js 22 以上、装有 NumPy 的 Python，以及 `PATH` 中可用的 `ffmpeg`、`ffprobe`。
 
 ## 安装
 
@@ -119,6 +133,11 @@ skills/
             openai.yaml         # Codex 界面元数据
         references/
             platforms.md        # 平台适配、安装与 worktree 参考
+    fast-gen/                   # 从一个点子到短视频成片
+        SKILL.md
+        assets/example/         # 单镜头成片的文档范例
+        evals/
+        scripts/                # 创作台调用、抽帧检查与配乐合成
     short-drama/                # 短剧创作入口：项目、路由、创作台
         SKILL.md
         agents/
